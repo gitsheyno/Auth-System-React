@@ -8,8 +8,8 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useRef, useState, useEffect, type FormEvent, useContext } from "react";
-import AuthContext from "@/context/AuthProvider";
+import { useRef, useState, useEffect, type FormEvent } from "react";
+import useAuth from "@/hooks/useAuth";
 
 export default function LoginForm() {
   const userRef = useRef<HTMLInputElement>(null);
@@ -20,7 +20,7 @@ export default function LoginForm() {
   const [errMsg, setErrMsg] = useState("");
   const [success, setSuccess] = useState(false);
 
-  const { setAuth } = useContext(AuthContext);
+  const { setAuth } = useAuth();
 
   useEffect(() => {
     userRef.current?.focus();
