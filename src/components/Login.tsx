@@ -8,8 +8,8 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import type { P } from "node_modules/tailwindcss/dist/resolve-config-QUZ9b-Gn.d.mts";
-import { useRef, useState, useEffect, type FormEvent } from "react";
+import { useRef, useState, useEffect, type FormEvent, useContext } from "react";
+import AuthContext from "@/context/AuthProvider";
 
 export default function LoginForm() {
   const userRef = useRef<HTMLInputElement>(null);
@@ -20,15 +20,48 @@ export default function LoginForm() {
   const [errMsg, setErrMsg] = useState("");
   const [success, setSuccess] = useState(false);
 
+  const { setAuth } = useContext(AuthContext);
+
   useEffect(() => {
     userRef.current?.focus();
   }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setPwd("");
-    setUser("");
-    setSuccess(true);
+
+    try {
+      const res = await fetch("http://localhost:3500/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ user, password: pwd }),
+      });
+
+      if (!res.ok) {
+        if (!res.status) {
+          setErrMsg("No Server Response");
+        }
+        if (res.status === 400) setErrMsg("Missing Username or Password");
+        else if (res.status === 401) setErrMsg("Unauthorized");
+        else {
+          setErrMsg("Login Failed");
+          throw new Error(res.status.toString());
+        }
+      }
+
+      const data = await res.json();
+      const asseccToken = data?.asseccToken;
+      const roles = data?.roles;
+
+      setAuth({ user, pwd, roles, asseccToken });
+
+      setPwd("");
+      setUser("");
+      setSuccess(true);
+    } catch (err) {
+      console.log(err);
+      errpRef.current?.focus();
+    }
   };
 
   return (
@@ -54,7 +87,7 @@ export default function LoginForm() {
                   <Label htmlFor="email">Username</Label>
                   <Input
                     id="email"
-                    type="email"
+                    type="text"
                     ref={userRef}
                     autoComplete="off"
                     onChange={(e) => setUser(e.target.value)}

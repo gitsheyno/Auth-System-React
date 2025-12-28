@@ -1,11 +1,13 @@
 import LoginForm from "@/components/Login";
 
 import "./App.css";
-
+import { AuthProvider } from "./context/AuthProvider";
 function App() {
   return (
     <main>
-      <LoginForm />
+      <AuthProvider>
+        <LoginForm />
+      </AuthProvider>
     </main>
   );
 }
