@@ -3,6 +3,10 @@ import LoginForm from "@/components/Login";
 import "./App.css";
 
 function App() {
-  return <LoginForm />;
+  return (
+    <main>
+      <LoginForm />
+    </main>
+  );
 }
 export default App;
