@@ -10,15 +10,22 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRef, useState, useEffect, type FormEvent } from "react";
 import useAuth from "@/hooks/useAuth";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export default function LoginForm() {
   const userRef = useRef<HTMLInputElement>(null);
   const errpRef = useRef<HTMLParagraphElement>(null);
 
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  console.log(location);
+
+  const from = location.state?.from?.pathname || "/";
+
   const [user, setUser] = useState("");
   const [pwd, setPwd] = useState("");
   const [errMsg, setErrMsg] = useState("");
-  const [success, setSuccess] = useState(false);
 
   const { setAuth } = useAuth();
 
@@ -57,7 +64,8 @@ export default function LoginForm() {
 
       setPwd("");
       setUser("");
-      setSuccess(true);
+
+      navigate(from, { replace: true });
     } catch (err) {
       console.log(err);
       errpRef.current?.focus();
@@ -66,55 +74,51 @@ export default function LoginForm() {
 
   return (
     <>
-      {success ? (
-        <section>You logged in!</section>
-      ) : (
-        <section className="flex min-h-screen items-center justify-center bg-background">
-          <Card className="w-full max-w-sm">
-            <p ref={errpRef} aria-live="assertive">
-              {errMsg}
-            </p>
-            <CardHeader>
-              <CardTitle>Login</CardTitle>
-              <CardDescription>
-                Enter your email and password to continue
-              </CardDescription>
-            </CardHeader>
+      <section className="flex items-center justify-center bg-background">
+        <Card className="w-full max-w-sm">
+          <p ref={errpRef} aria-live="assertive">
+            {errMsg}
+          </p>
+          <CardHeader>
+            <CardTitle>Login</CardTitle>
+            <CardDescription>
+              Enter your email and password to continue
+            </CardDescription>
+          </CardHeader>
 
-            <form onSubmit={handleSubmit}>
-              <CardContent className="space-y-4">
-                <div className="space-y-1">
-                  <Label htmlFor="email">Username</Label>
-                  <Input
-                    id="email"
-                    type="text"
-                    ref={userRef}
-                    autoComplete="off"
-                    onChange={(e) => setUser(e.target.value)}
-                    value={user}
-                    required
-                  />
-                </div>
+          <form onSubmit={handleSubmit}>
+            <CardContent className="space-y-4">
+              <div className="space-y-1">
+                <Label htmlFor="email">Username</Label>
+                <Input
+                  id="email"
+                  type="text"
+                  ref={userRef}
+                  autoComplete="off"
+                  onChange={(e) => setUser(e.target.value)}
+                  value={user}
+                  required
+                />
+              </div>
 
-                <div className="space-y-1">
-                  <Label htmlFor="password">Password</Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    onChange={(e) => setPwd(e.target.value)}
-                    value={pwd}
-                    required
-                  />
-                </div>
+              <div className="space-y-1">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  onChange={(e) => setPwd(e.target.value)}
+                  value={pwd}
+                  required
+                />
+              </div>
 
-                <Button className="w-full" type="submit">
-                  Login
-                </Button>
-              </CardContent>
-            </form>
-          </Card>
-        </section>
-      )}
+              <Button className="w-full" type="submit">
+                Login
+              </Button>
+            </CardContent>
+          </form>
+        </Card>
+      </section>
     </>
   );
 }

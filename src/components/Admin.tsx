@@ -1,5 +1,28 @@
-import React from "react";
+import { Link } from "react-router-dom";
+import { Button } from "./ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "./ui/card";
 
 export default function Admin() {
-  return <div>Admin</div>;
+  return (
+    <Card className="max-w-xl">
+      <CardHeader>
+        <CardTitle>Admin</CardTitle>
+        <CardDescription>Administrative access area.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap gap-3">
+        <Button asChild>
+          <Link to="/">Go to Home</Link>
+        </Button>
+        <Button variant="secondary" asChild>
+          <Link to="/linkpage">Link Page</Link>
+        </Button>
+      </CardContent>
+    </Card>
+  );
 }
