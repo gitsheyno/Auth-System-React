@@ -7,7 +7,7 @@ import {
   CardTitle,
   CardDescription,
 } from "./ui/card";
-
+import Users from "./Users";
 export default function Admin() {
   return (
     <Card className="max-w-xl">
@@ -16,6 +16,7 @@ export default function Admin() {
         <CardDescription>Administrative access area.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-3">
+        <Users />
         <Button asChild>
           <Link to="/">Go to Home</Link>
         </Button>

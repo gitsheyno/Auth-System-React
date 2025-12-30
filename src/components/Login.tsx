@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { useRef, useState, useEffect, type FormEvent } from "react";
 import useAuth from "@/hooks/useAuth";
 import { useLocation, useNavigate } from "react-router-dom";
-
+import axios from "@/api/services";
 export default function LoginForm() {
   const userRef = useRef<HTMLInputElement>(null);
   const errpRef = useRef<HTMLParagraphElement>(null);
@@ -37,37 +37,36 @@ export default function LoginForm() {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:3500/auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ user, password: pwd }),
-      });
-
-      if (!res.ok) {
-        if (!res.status) {
-          setErrMsg("No Server Response");
+      const res = await axios.post(
+        "auth",
+        JSON.stringify({ user, password: pwd }),
+        {
+          headers: { "Content-Type": "application/json" },
+          withCredentials: true,
         }
-        if (res.status === 400) setErrMsg("Missing Username or Password");
-        else if (res.status === 401) setErrMsg("Unauthorized");
-        else {
-          setErrMsg("Login Failed");
-          throw new Error(res.status.toString());
-        }
-      }
+      );
 
-      const data = await res.json();
+      const data = res.data;
+      console.log(data);
       const asseccToken = data?.asseccToken;
       const roles = data?.roles;
 
-      setAuth({ user, pwd, roles, asseccToken });
+      setAuth({ user, roles, asseccToken });
 
       setPwd("");
       setUser("");
 
       navigate(from, { replace: true });
     } catch (err) {
-      console.log(err);
+      if (!err?.response) {
+        setErrMsg("No Server Response");
+      } else if (err.response?.status === 400) {
+        setErrMsg("Missing Username or Password");
+      } else if (err.response?.status === 401) {
+        setErrMsg("Unauthorized");
+      } else {
+        setErrMsg("Login Failed");
+      }
       errpRef.current?.focus();
     }
   };
