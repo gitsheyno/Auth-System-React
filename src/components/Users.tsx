@@ -1,9 +1,13 @@
 import { useState, useEffect } from "react";
 import useAxiosPrivate from "@/hooks/usePrivate";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export default function Users() {
   const [users, setUsers] = useState<[]>([]);
   const axiosPrivate = useAxiosPrivate();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   useEffect(() => {
     let isMounted = true;
     const controller = new AbortController();
@@ -14,13 +18,12 @@ export default function Users() {
           signal: controller.signal,
         });
 
-        console.log(response);
-
         if (isMounted) {
           setUsers(await response.data);
         }
       } catch (err) {
         console.error(err);
+        navigate("/login", { state: { from: location }, replace: true });
       }
     };
 

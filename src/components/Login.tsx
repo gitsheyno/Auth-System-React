@@ -19,8 +19,6 @@ export default function LoginForm() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  console.log(location);
-
   const from = location.state?.from?.pathname || "/";
 
   const [user, setUser] = useState("");
@@ -47,7 +45,6 @@ export default function LoginForm() {
       );
 
       const data = res.data;
-      console.log(data);
       const asseccToken = data?.asseccToken;
       const roles = data?.roles;
 

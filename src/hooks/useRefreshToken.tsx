@@ -11,8 +11,6 @@ export default function useRefreshToken() {
     const data = response.data;
     console.log("auth in refresh", data);
     setAuth((prev: any) => {
-      console.log("prev", prev);
-      console.log("new", data.accessToken);
       return {
         ...prev,
         asseccToken: data.accessToken,
