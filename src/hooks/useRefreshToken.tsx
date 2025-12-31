@@ -13,6 +13,7 @@ export default function useRefreshToken() {
     setAuth((prev: any) => {
       return {
         ...prev,
+        roles: data.roles,
         asseccToken: data.accessToken,
       };
     });

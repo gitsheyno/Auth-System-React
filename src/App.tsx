@@ -10,7 +10,7 @@ import LoginForm from "./components/Login";
 import Linkpage from "./components/Linkpage";
 import RequireAuth from "./components/RequireAuth";
 import useAuth from "./hooks/useAuth";
-
+import PersistLogin from "./components/PersistLogin";
 import { Badge } from "./components/ui/badge";
 
 const ROLES = {
@@ -51,19 +51,23 @@ function App() {
           <Route path="linkpage" element={<Linkpage />} />
 
           {/* protected routes */}
-          <Route element={<RequireAuth allowedRoles={[ROLES.User]} />}>
-            <Route path="/" element={<Home />} />
-          </Route>
-          <Route element={<RequireAuth allowedRoles={[ROLES.Editor]} />}>
-            <Route path="/editor" element={<Editor />} />
-          </Route>
-          <Route element={<RequireAuth allowedRoles={[ROLES.Admin]} />}>
-            <Route path="/admin" element={<Admin />} />
-          </Route>
-          <Route
-            element={<RequireAuth allowedRoles={[ROLES.Editor, ROLES.Admin]} />}
-          >
-            <Route path="/lounge" element={<Lounge />} />
+          <Route element={<PersistLogin />}>
+            <Route element={<RequireAuth allowedRoles={[ROLES.User]} />}>
+              <Route path="/" element={<Home />} />
+            </Route>
+            <Route element={<RequireAuth allowedRoles={[ROLES.Editor]} />}>
+              <Route path="/editor" element={<Editor />} />
+            </Route>
+            <Route element={<RequireAuth allowedRoles={[ROLES.Admin]} />}>
+              <Route path="/admin" element={<Admin />} />
+            </Route>
+            <Route
+              element={
+                <RequireAuth allowedRoles={[ROLES.Editor, ROLES.Admin]} />
+              }
+            >
+              <Route path="/lounge" element={<Lounge />} />
+            </Route>
           </Route>
 
           {/* catch all */}
