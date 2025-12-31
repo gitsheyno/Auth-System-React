@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import {
   Card,
@@ -8,7 +8,14 @@ import {
   CardDescription,
 } from "./ui/card";
 
+import useLogout from "@/hooks/useLogout";
 export default function Home() {
+  const logout = useLogout();
+  const navigate = useNavigate();
+  const signoutHandler = async () => {
+    await logout();
+    navigate("/login");
+  };
   return (
     <Card className="max-w-xl">
       <CardHeader>
@@ -21,6 +28,7 @@ export default function Home() {
         <Button asChild>
           <Link to="/linkpage">Open Link Page</Link>
         </Button>
+        <Button onClick={signoutHandler}>SIGNOUT</Button>
       </CardContent>
     </Card>
   );

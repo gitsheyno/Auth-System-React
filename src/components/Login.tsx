@@ -25,7 +25,7 @@ export default function LoginForm() {
   const [pwd, setPwd] = useState("");
   const [errMsg, setErrMsg] = useState("");
 
-  const { setAuth } = useAuth();
+  const { setAuth, persist, setPersist } = useAuth();
 
   useEffect(() => {
     userRef.current?.focus();
@@ -67,6 +67,14 @@ export default function LoginForm() {
       errpRef.current?.focus();
     }
   };
+
+  const togglePersist = () => {
+    setPersist((prev) => !prev);
+  };
+
+  useEffect(() => {
+    localStorage.setItem("persist", persist.toString());
+  }, [persist]);
 
   return (
     <>
@@ -111,6 +119,15 @@ export default function LoginForm() {
               <Button className="w-full" type="submit">
                 Login
               </Button>
+              <div>
+                <input
+                  type="checkbox"
+                  id="persist"
+                  onChange={togglePersist}
+                  checked={persist}
+                />
+                <label htmlFor="persist">Remember me</label>
+              </div>
             </CardContent>
           </form>
         </Card>
